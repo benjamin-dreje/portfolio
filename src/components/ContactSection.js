@@ -2,27 +2,15 @@
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import HCaptcha from "@hcaptcha/react-hcaptcha";
 import "./ContactSection.css";
 
 export default function ContactSection() {
   const [result, setResult] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const { register, handleSubmit, setValue, reset } = useForm();
-
-  const onHCaptchaChange = (token) => {
-    setValue("h-captcha-response", token, {
-      shouldValidate: true,
-    });
-  };
+  const { register, handleSubmit, reset } = useForm();
 
   const onSubmit = async (data) => {
-    if (!data["h-captcha-response"]) {
-      setResult("Please complete the captcha verification.");
-      return;
-    }
-
     setLoading(true);
     setResult("Sending...");
 
@@ -103,14 +91,6 @@ export default function ContactSection() {
                   {...register("message", { required: true })}
                 />
               </label>
-
-              <HCaptcha
-                sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"
-                reCaptchaCompat={false}
-                onVerify={onHCaptchaChange}
-                onExpire={() => setValue("h-captcha-response", "")}
-                onError={() => setValue("h-captcha-response", "")}
-              />
 
               <button
                 className="button button-primary contact-submit"
