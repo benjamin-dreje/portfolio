@@ -84,7 +84,7 @@ const projectsData = [
     ],
     learned:
       "Gained hands-on experience building a full-stack e-commerce application, managing global state with Context API, implementing persistent client-side storage, designing RESTful APIs, handling guest-based order management, database modeling, and deploying frontend and backend services.",
-    liveUrl: "https://example.com",
+    liveUrl: "https://perfume-nine-chi.vercel.app/",
   },
 ];
 
