@@ -1,35 +1,42 @@
 "use client";
 
 import { useState } from "react";
+import { useForm } from "react-hook-form";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import "./ContactSection.css";
 
 export default function ContactSection() {
   const [result, setResult] = useState("");
   const [loading, setLoading] = useState(false);
-  const [captchaToken, setCaptchaToken] = useState("");
 
-  const onSubmit = async (event) => {
-    event.preventDefault();
+  const { register, handleSubmit, setValue, reset } = useForm();
 
-    if (!captchaToken) {
+  const onHCaptchaChange = (token) => {
+    setValue("h-captcha-response", token, {
+      shouldValidate: true,
+    });
+  };
+
+  const onSubmit = async (data) => {
+    if (!data["h-captcha-response"]) {
       setResult("Please complete the captcha verification.");
       return;
     }
-
-    const form = event.currentTarget;
-    const formData = new FormData(form);
-
-    formData.append("access_key", "6d4a8771-8079-446f-8b50-2c619391ff6a");
-
-    formData.append("subject", "New Contact Message - Portfolio");
-
-    formData.append("h-captcha-response", captchaToken);
 
     setLoading(true);
     setResult("Sending...");
 
     try {
+      const formData = new FormData();
+
+      Object.entries(data).forEach(([key, value]) => {
+        formData.append(key, value);
+      });
+
+      formData.append("access_key", "6d4a8771-8079-446f-8b50-2c619391ff6a");
+
+      formData.append("subject", "New Contact Message - Portfolio");
+
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
@@ -38,14 +45,15 @@ export default function ContactSection() {
         body: formData,
       });
 
-      const data = await response.json();
+      const responseData = await response.json();
 
-      if (response.ok && data.success) {
+      if (response.ok && responseData.success) {
         setResult("Message sent successfully!");
-        form.reset();
-        setCaptchaToken("");
+        reset();
       } else {
-        setResult(data.message || "Something went wrong. Please try again.");
+        setResult(
+          responseData.message || "Something went wrong. Please try again.",
+        );
       }
     } catch (error) {
       console.error("Submission error:", error);
@@ -68,43 +76,40 @@ export default function ContactSection() {
               for? I would love to hear from you.
             </p>
 
-            <form className="contact-form" onSubmit={onSubmit}>
+            <form className="contact-form" onSubmit={handleSubmit(onSubmit)}>
               <label>
                 Name
                 <input
-                  name="name"
                   type="text"
                   placeholder="Your name"
-                  required
+                  {...register("name", { required: true })}
                 />
               </label>
 
               <label>
                 Email
                 <input
-                  name="email"
                   type="email"
                   placeholder="you@example.com"
-                  required
+                  {...register("email", { required: true })}
                 />
               </label>
 
               <label>
                 Message
                 <textarea
-                  name="message"
                   placeholder="Tell me a little about what you have in mind..."
                   rows="4"
-                  required
+                  {...register("message", { required: true })}
                 />
               </label>
 
               <HCaptcha
                 sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"
                 reCaptchaCompat={false}
-                onVerify={(token) => setCaptchaToken(token)}
-                onExpire={() => setCaptchaToken("")}
-                onError={() => setCaptchaToken("")}
+                onVerify={onHCaptchaChange}
+                onExpire={() => setValue("h-captcha-response", "")}
+                onError={() => setValue("h-captcha-response", "")}
               />
 
               <button
