@@ -4,14 +4,46 @@ import { useState } from "react";
 import "./ContactSection.css";
 
 export default function ContactSection() {
-  const [formMessage, setFormMessage] = useState("");
+  const [result, setResult] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  function handleSubmit(event) {
+  const onSubmit = async (event) => {
     event.preventDefault();
-    setFormMessage(
-      "This demo form is not connected yet. Please email me directly instead.",
-    );
-  }
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    formData.append("access_key", "6d4a8771-8079-446f-8b50-2c619391ff6a");
+
+    formData.append("subject", "New Contact Message - Portfolio");
+
+    setLoading(true);
+    setResult("Sending...");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+        },
+        body: formData,
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setResult("Message sent successfully!");
+        form.reset();
+      } else {
+        setResult(data.message || "Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      console.error("Submission error:", error);
+      setResult("Network error. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <section className="contact-section section" id="contact">
@@ -24,7 +56,8 @@ export default function ContactSection() {
               Have a project in mind or a role you think I would be a good fit
               for? I would love to hear from you.
             </p>
-            <form className="contact-form" onSubmit={handleSubmit}>
+
+            <form className="contact-form" onSubmit={onSubmit}>
               <label>
                 Name
                 <input
@@ -34,6 +67,7 @@ export default function ContactSection() {
                   required
                 />
               </label>
+
               <label>
                 Email
                 <input
@@ -43,6 +77,7 @@ export default function ContactSection() {
                   required
                 />
               </label>
+
               <label>
                 Message
                 <textarea
@@ -52,14 +87,18 @@ export default function ContactSection() {
                   required
                 />
               </label>
+
               <button
                 className="button button-primary contact-submit"
                 type="submit"
+                disabled={loading}
               >
-                Send Message <span aria-hidden="true">↗</span>
+                {loading ? "Sending..." : "Send Message"}
+                <span aria-hidden="true">↗</span>
               </button>
+
               <p className="form-message" aria-live="polite">
-                {formMessage}
+                {result}
               </p>
             </form>
           </div>
@@ -70,16 +109,19 @@ export default function ContactSection() {
                 <span className="eyebrow">A little about me</span>
                 <h3>Let&apos;s Connect</h3>
               </div>
+
               <span className="connect-mark" aria-hidden="true">
                 ✳
               </span>
             </div>
+
             <p className="connect-copy">
               I enjoy collaborating with kind people to make useful, polished
               products for the web.
             </p>
+
             <div className="connect-details">
-              <a href="mailto:hello@example.com">
+              <a href="mailto:benjamindreje@gmail.com">
                 <span className="detail-icon" aria-hidden="true">
                   @
                 </span>
@@ -87,6 +129,7 @@ export default function ContactSection() {
                   <small>Email</small>benjamindreje@gmail.com
                 </span>
               </a>
+
               <div>
                 <span className="detail-icon" aria-hidden="true">
                   ⌖
@@ -96,10 +139,12 @@ export default function ContactSection() {
                 </span>
               </div>
             </div>
+
             <div className="availability-badge">
               <span aria-hidden="true" />
               Open to Fullstack Roles
             </div>
+
             <div className="social-links">
               {/* <a
                 className="button button-outline"
@@ -109,6 +154,7 @@ export default function ContactSection() {
               >
                 <span aria-hidden="true">⌘</span> GitHub
               </a> */}
+
               <a
                 className="button button-outline"
                 href="https://www.linkedin.com/in/benjamin-dreje/"
