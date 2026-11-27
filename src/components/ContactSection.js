@@ -1,14 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import HCaptcha from "@hcaptcha/react-hcaptcha";
 import "./ContactSection.css";
 
 export default function ContactSection() {
   const [result, setResult] = useState("");
   const [loading, setLoading] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState("");
 
   const onSubmit = async (event) => {
     event.preventDefault();
+
+    if (!captchaToken) {
+      setResult("Please complete the captcha verification.");
+      return;
+    }
 
     const form = event.currentTarget;
     const formData = new FormData(form);
@@ -16,6 +23,8 @@ export default function ContactSection() {
     formData.append("access_key", "6d4a8771-8079-446f-8b50-2c619391ff6a");
 
     formData.append("subject", "New Contact Message - Portfolio");
+
+    formData.append("h-captcha-response", captchaToken);
 
     setLoading(true);
     setResult("Sending...");
@@ -34,6 +43,7 @@ export default function ContactSection() {
       if (response.ok && data.success) {
         setResult("Message sent successfully!");
         form.reset();
+        setCaptchaToken("");
       } else {
         setResult(data.message || "Something went wrong. Please try again.");
       }
@@ -52,6 +62,7 @@ export default function ContactSection() {
           <div className="contact-form-area">
             <span className="eyebrow">Get in touch</span>
             <h2 className="section-heading">Contact Me</h2>
+
             <p className="contact-intro">
               Have a project in mind or a role you think I would be a good fit
               for? I would love to hear from you.
@@ -87,6 +98,14 @@ export default function ContactSection() {
                   required
                 />
               </label>
+
+              <HCaptcha
+                sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"
+                reCaptchaCompat={false}
+                onVerify={(token) => setCaptchaToken(token)}
+                onExpire={() => setCaptchaToken("")}
+                onError={() => setCaptchaToken("")}
+              />
 
               <button
                 className="button button-primary contact-submit"
@@ -146,15 +165,6 @@ export default function ContactSection() {
             </div>
 
             <div className="social-links">
-              {/* <a
-                className="button button-outline"
-                href="https://github.com/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span aria-hidden="true">⌘</span> GitHub
-              </a> */}
-
               <a
                 className="button button-outline"
                 href="https://www.linkedin.com/in/benjamin-dreje/"
