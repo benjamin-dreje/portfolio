@@ -40,7 +40,7 @@ const projectsData = [
     ],
     learned:
       "Gained practical experience in full-stack development, REST API design, database modeling, authentication, authorization, server-state management, and frontend-backend communication using a proxy architecture.",
-    liveUrl: "https://example.com",
+    liveUrl: "https://benjamin-system.vercel.app/",
   },
   {
     slug: "ecommerce-store",
