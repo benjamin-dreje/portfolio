@@ -1,5 +1,6 @@
 import Link from "next/link";
 import projectsData from "../data/projectsData";
+import projectScreenshots from "../data/projectScreenshots";
 import "./page.css";
 
 const technologies = [
@@ -160,77 +161,52 @@ export default function HomePage() {
             </span>
           </div>
           <div className="project-grid">
-            {projectsData.map((project, index) => (
-              <article
-                className={`project-card project-card-${index + 1}`}
-                key={project.slug}
-              >
-                <div className="project-card-art" aria-hidden="true">
-                  <div className="mini-browser">
-                    <div className="mini-browser-top">
-                      <i />
-                      <i />
-                      <i />
-                      <span>
-                        {index === 0
-                          ? "Client overview"
-                          : "Discover something good"}
-                      </span>
+            {projectsData.map((project, index) => {
+              const projectGallery = projectScreenshots[project.slug];
+              const homeScreenshot = projectGallery?.items[0];
+
+              return (
+                <article
+                  className={`project-card project-card-${index + 1}`}
+                  key={project.slug}
+                >
+                  <div className="project-card-art">
+                    {homeScreenshot && (
+                      <img
+                        className="project-card-screenshot"
+                        src={`/images/${projectGallery.directory}/${homeScreenshot.image}`}
+                        alt={`${project.name} ${homeScreenshot.label} page screenshot`}
+                        loading="lazy"
+                      />
+                    )}
+                    <span className="project-number">0{index + 1}</span>
+                  </div>
+                  <div className="project-card-content">
+                    <div className="project-title-line">
+                      <h3>{project.name}</h3>
+                      <span className="project-type">Fullstack</span>
                     </div>
-                    <div className="mini-dashboard">
-                      <div className="mini-sidebar">
-                        <b>{index === 0 ? "B." : "shop"}</b>
-                        <i />
-                        <i />
-                        <i />
-                        <i />
-                      </div>
-                      <div className="mini-content">
-                        <div className="mini-title" />
-                        <div className="mini-stats">
-                          <i />
-                          <i />
-                          <i />
-                        </div>
-                        <div className="mini-chart">
-                          <span />
-                          <span />
-                          <span />
-                          <span />
-                          <span />
-                          <span />
-                          <span />
-                        </div>
-                      </div>
+                    <p>{project.description}</p>
+                    <div className="project-actions">
+                      <Link
+                        className="button button-primary"
+                        href={`/projects/${project.slug}`}
+                      >
+                        Discover <span aria-hidden="true">↗</span>
+                      </Link>
+                      <a
+                        className="button button-outline"
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Live <span aria-hidden="true">↗</span>
+                      </a>
                     </div>
                   </div>
-                  <span className="project-number">0{index + 1}</span>
-                </div>
-                <div className="project-card-content">
-                  <div className="project-title-line">
-                    <h3>{project.name}</h3>
-                    <span className="project-type">Fullstack</span>
-                  </div>
-                  <p>{project.description}</p>
-                  <div className="project-actions">
-                    <Link
-                      className="button button-primary"
-                      href={`/projects/${project.slug}`}
-                    >
-                      Discover <span aria-hidden="true">↗</span>
-                    </Link>
-                    <a
-                      className="button button-outline"
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Live <span aria-hidden="true">↗</span>
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

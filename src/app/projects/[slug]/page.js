@@ -15,5 +15,5 @@ export default async function ProjectPage({ params }) {
     notFound();
   }
 
-  return <ProjectDetails project={project} />;
+  return <ProjectDetails key={project.slug} project={project} />;
 }
