@@ -104,13 +104,13 @@ export default function HomePage() {
               <a className="button button-outline" href="#contact">
                 Contact
               </a>
-              <a
+              {/* <a
                 className="button button-outline"
                 href="/Benjamin-Dreje-CV.pdf"
                 download="Benjamin-Dreje-CV.pdf"
               >
                 Download CV <span aria-hidden="true">↓</span>
-              </a>
+              </a> */}
             </div>
             <div className="hero-note">
               <span /> Open to new opportunities
