@@ -93,9 +93,9 @@ export default function HomePage() {
               Benjamin Dreje <span>|</span> MERN Fullstack Developer
             </h1>
             <p>
-              I build thoughtful, reliable web experiences from the first idea
-              to the final interaction. I enjoy turning complex problems into
-              clean, useful products.
+              I build web applications from the ground up focusing on clean code
+              practical solutions and smooth user experiences. I enjoy working
+              across the stack and bringing ideas to life through code.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">
