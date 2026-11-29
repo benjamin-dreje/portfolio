@@ -93,9 +93,8 @@ export default function HomePage() {
               Benjamin Dreje <span>|</span> MERN Fullstack Developer
             </h1>
             <p>
-              I build web applications from the ground up focusing on clean code
-              practical solutions and smooth user experiences. I enjoy working
-              across the stack and bringing ideas to life through code.
+              "I build fullstack applications using React, Node.js and MongoDB,
+              with a focus on clean code and practical solutions."
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">
