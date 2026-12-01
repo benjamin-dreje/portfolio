@@ -42,7 +42,9 @@ export default function ProjectDetails({ project }) {
           ))}
         </div>
         <ul className="feature-list">
-          {project.features.map((feature) => <li key={feature}>{feature}</li>)}
+          {project.features.map((feature) => (
+            <li key={feature}>{feature}</li>
+          ))}
         </ul>
       </>
     );
@@ -53,9 +55,15 @@ export default function ProjectDetails({ project }) {
       <section className="project-detail-header">
         <span className="eyebrow">Project</span>
         <h1>{project.name}</h1>
-        <p>{project.subtitle || "A closer look at the thinking and details behind this build."}</p>
+        <p>
+          {project.subtitle ||
+            "A closer look at the thinking and details behind this build."}
+        </p>
       </section>
-      <section className="project-detail-section container" aria-label={`${project.name} details`}>
+      <section
+        className="project-detail-section container"
+        aria-label={`${project.name} details`}
+      >
         <div className="project-detail-grid">
           <div className="project-gallery">
             {activeScreenshot ? (
@@ -68,7 +76,7 @@ export default function ProjectDetails({ project }) {
                     alt={`${project.name} — ${activeScreenshot.label} page screenshot`}
                   />
                 </figure>
-                <div
+                {/* <div
                   className="thumbnail-row"
                   role="group"
                   aria-label="Project screenshots"
@@ -92,7 +100,7 @@ export default function ProjectDetails({ project }) {
                       </span>
                     </button>
                   ))}
-                </div>
+                </div> */}
               </>
             ) : (
               <div className="screenshot-unavailable">
@@ -101,7 +109,11 @@ export default function ProjectDetails({ project }) {
             )}
           </div>
           <div className="project-information">
-            <div className="project-tabs" role="tablist" aria-label="Project information">
+            <div
+              className="project-tabs"
+              role="tablist"
+              aria-label="Project information"
+            >
               {tabs.map((tab) => (
                 <button
                   className={activeTab === tab.id ? "is-active" : ""}
@@ -121,7 +133,12 @@ export default function ProjectDetails({ project }) {
                 <h2>{tabs.find((tab) => tab.id === activeTab)?.label}</h2>
               </div>
               {renderTabContent()}
-              <a className="project-live-link" href={project.liveUrl} target="_blank" rel="noreferrer">
+              <a
+                className="project-live-link"
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
                 Visit live project <span aria-hidden="true">↗</span>
               </a>
             </div>
