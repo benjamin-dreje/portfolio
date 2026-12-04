@@ -6,9 +6,9 @@ export default function Footer() {
       <div className="container footer-inner">
         <p>© 2026 Benjamin Dreje. Made with care.</p>
         <div className="footer-socials" aria-label="Social links">
-          <a href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub">
+          {/* <a href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub">
             GH
-          </a>
+          </a> */}
           <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
             in
           </a>
